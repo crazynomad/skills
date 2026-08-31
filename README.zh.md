@@ -61,7 +61,7 @@ npx skills add crazynomad/skills
 
 | 插件 | 说明 | 包含技能 |
 |------|------|----------|
-| **greentrain-media** | 视频/播客下载、PDF 转换、标题生成、语音合成/识别、视觉化 PPT 生成 | [pdf-to-images](#pdf-to-images), [podcast-downloader](#podcast-downloader), [srt-title-generator](#srt-title-generator), [tts](#tts), [twitter-downloader](#twitter-downloader), [visual-deck](#visual-deck), [visual-slides](#visual-slides), [youtube-downloader](#youtube-downloader) |
+| **greentrain-media** | 视频生成/下载、播客下载、PDF 转换、标题生成、语音合成/识别、视觉化 PPT 生成 | [atlas-video](#atlas-video), [pdf-to-images](#pdf-to-images), [podcast-downloader](#podcast-downloader), [srt-title-generator](#srt-title-generator), [tts](#tts), [twitter-downloader](#twitter-downloader), [visual-deck](#visual-deck), [visual-slides](#visual-slides), [youtube-downloader](#youtube-downloader) |
 | **greentrain-files** | macOS 磁盘清理、文件整理、文档智能 | [file-master](#file-master), [disk-cleaner](#disk-cleaner), [file-organizer](#file-organizer), [doc-mindmap](#doc-mindmap) |
 | **greentrain-planning** | PPT 方法论：先想清楚再开 PowerPoint。PPT 分类、研究型立论、故事线评审 | [ppt-classify](#ppt-classify), [ppt-research-setup](#ppt-research-setup), [ppt-narrative-review](#ppt-narrative-review) |
 | **greentrain-perspectives** | 人物思维框架顾问，由女娲造人（nuwa-skill）蒸馏 | [jordan-peterson-perspective](#jordan-peterson-perspective) |
@@ -181,6 +181,17 @@ python doc-mindmap/scripts/doc_converter.py ~/Documents/reports --convert --conf
 - [Ollama](https://ollama.com/)（可选，用于摘要）：`brew install ollama`
 
 ### 媒体处理
+
+#### atlas-video
+
+通过 Atlas Cloud 按需进行文生视频。标准库客户端只提交一次计费请求，使用有界 GET
+重试轮询状态，验证 MP4 后下载到本地；现有 Google Flow 订阅工作流保持不变。
+
+```bash
+ATLASCLOUD_API_KEY=... python3 atlas-video/scripts/atlas_video.py \
+  "电影感纸船漂过雨后水洼" \
+  --duration 4 --resolution 480p --output ./out/boat.mp4
+```
 
 #### pdf-to-images
 

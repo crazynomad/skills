@@ -61,7 +61,7 @@ Simply tell Claude Code:
 
 | Plugin | Description | Skills |
 |--------|-------------|--------|
-| **greentrain-media** | Video/podcast downloading, PDF conversion, title generation, TTS/STT, visual PPT generation | [pdf-to-images](#pdf-to-images), [podcast-downloader](#podcast-downloader), [srt-title-generator](#srt-title-generator), [tts](#tts), [twitter-downloader](#twitter-downloader), [visual-deck](#visual-deck), [visual-slides](#visual-slides), [youtube-downloader](#youtube-downloader) |
+| **greentrain-media** | Video generation/download, podcast downloading, PDF conversion, title generation, TTS/STT, visual PPT generation | [atlas-video](#atlas-video), [pdf-to-images](#pdf-to-images), [podcast-downloader](#podcast-downloader), [srt-title-generator](#srt-title-generator), [tts](#tts), [twitter-downloader](#twitter-downloader), [visual-deck](#visual-deck), [visual-slides](#visual-slides), [youtube-downloader](#youtube-downloader) |
 | **greentrain-files** | macOS disk cleaning, file organizing, document intelligence | [file-master](#file-master), [disk-cleaner](#disk-cleaner), [file-organizer](#file-organizer), [doc-mindmap](#doc-mindmap) |
 | **greentrain-planning** | Think-before-you-slide PPT methodology: classify, research-driven thesis, storyline review | [ppt-classify](#ppt-classify), [ppt-research-setup](#ppt-research-setup), [ppt-narrative-review](#ppt-narrative-review) |
 | **greentrain-perspectives** | Persona thinking-framework advisors distilled with nuwa-skill | [jordan-peterson-perspective](#jordan-peterson-perspective) |
@@ -181,6 +181,18 @@ python doc-mindmap/scripts/doc_converter.py ~/Documents/reports --convert --conf
 - [Ollama](https://ollama.com/) (optional, for summaries): `brew install ollama`
 
 ### Media Processing
+
+#### atlas-video
+
+Opt-in text-to-video generation through Atlas Cloud. The dependency-free client submits one
+billable request, polls status with bounded GET retries, validates the MP4 output, and downloads it
+locally. Existing Google Flow subscription workflows remain unchanged.
+
+```bash
+ATLASCLOUD_API_KEY=... python3 atlas-video/scripts/atlas_video.py \
+  "A cinematic paper boat drifting across a rain puddle" \
+  --duration 4 --resolution 480p --output ./out/boat.mp4
+```
 
 #### pdf-to-images
 
